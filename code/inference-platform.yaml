@@ -1,0 +1,62 @@
+# CRI adapted inference platform - Final Project Normal Tier
+# Student: Vamshidhar Reddy Eppa
+# Checked: 2026-08-14
+
+platform:
+  organization: Cornerstone Relief International
+  owner: Maria Chen, Head of Platform
+  control_plane:
+    kubernetes: '>=1.34'
+    gpu_operator: '26.3.x'
+    scheduler: 'kueue + volcano'
+    telemetry: opentelemetry
+
+  lanes:
+    training_lane:
+      purpose: fine-tuning adapters, eval runs, red-team tests
+      location: private CRI cloud project
+      data_allowed:
+        - approved training data
+        - de-identified case notes
+        - eval datasets
+      data_blocked:
+        - raw beneficiary case notes
+        - donor payment data
+      gpu_claim:
+        deviceClassName: gpu.nvidia.com
+        partition: mig-3g.40gb
+      governance:
+        model_card_required: true
+        dataset_sheet_required: true
+        approval_owner: David Okoro
+
+    inference_lane:
+      purpose: confidential case-note RAG and internal assistant serving
+      runtime: kserve
+      engine: vllm
+      api: openai-compatible
+      model_source: oci-artifact
+      model_id: cri-case-rag-13b-int4@sha256:pin-before-prod
+      gpu_claim:
+        deviceClassName: gpu.nvidia.com
+        partition: mig-3g.40gb
+      replicas: 2
+      data_allowed:
+        - case-note retrieval results after row-level authorization
+        - approved policy documents
+      outbound_network: fixed-approved-integrations-only
+
+  governance_hooks:
+    audit_log: worm-bucket
+    agent_interop: mcp
+    model_registry: signed-oci-registry
+    spend_cap_usd_per_day: 250
+    human_override: required
+    rule_of_two: enforced
+
+  standards_bet:
+    - OpenTelemetry
+    - OpenAI-compatible API
+    - OCI artifacts
+    - MCP
+    - KServe / Open Inference style serving

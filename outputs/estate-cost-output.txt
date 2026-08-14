@@ -1,0 +1,15 @@
+CRI AI estate cost model
+Workload: 1500M tokens/month
+Input: 1200M, output: 300M
+
+API estimate:
+  gemini-flash-class     $1,500/month, crossover 22,000M tokens/month
+  claude-haiku-class     $2,700/month, crossover 12,222M tokens/month
+  claude-sonnet-class    $8,100/month, crossover 4,074M tokens/month
+  gpt-high-class         $15,000/month, crossover 2,200M tokens/month
+
+Self-host estimate:
+  8xH100 reserved node $22,000/month
+  planned capacity 1500M tokens/month
+
+Recommendation: hybrid. API for low-risk office work, self-host controlled lane for confidential case-note RAG.

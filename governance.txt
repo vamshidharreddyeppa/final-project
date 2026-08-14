@@ -1,0 +1,65 @@
+Governance Framework for CRI
+Vamshidhar Reddy Eppa
+Normal Tier
+Checked date: 2026-08-14
+
+Framework anchors
+NIST AI RMF: Govern, Map, Measure, Manage.
+EU AI Act: risk tiering, Article 14 human oversight, Article 12 logging.
+ISO/IEC 42001: AI management system with policies, owners, and continual improvement.
+
+Control 1: Model registry
+Owner: Maria Chen, Head of Platform.
+Artifact: model registry with model ID, digest, owner, eval score, and approval status.
+Gate: every model promotion needs platform approval.
+
+Control 2: Model and data documentation
+Owner: David Okoro, Data Steward.
+Artifact: model card and dataset sheet.
+Gate: no model can enter staging without these documents.
+
+Control 3: AIBOM
+Owner: Rachel Stein, Security Architect.
+Artifact: AI bill of materials for model, dataset, code, container, and prompt package.
+Gate: generated for every release.
+
+Control 4: Logging and retention
+Owner: Hannah Lee, Compliance Manager.
+Artifact: WORM audit log with prompt hash, tool call, model ID, approver, and output ID.
+Gate: continuous logging; quarterly retention check.
+
+Control 5: Autonomy ladder
+Owner: Jacob Miller, IT Operations Lead.
+Artifact: code/autonomy-ladder.yaml.
+Gate: every new agent action must be assigned observe, recommend, approve, or act.
+
+Control 6: LLM security program
+Owner: Rachel Stein, Security Architect.
+Artifact: OWASP LLM to MITRE ATLAS threat map and red-team notes.
+Gate: quarterly red-team review.
+
+Control 7: Human oversight
+Owner: Anita Rao, CIO.
+Artifact: named accountable owner per AI system.
+Gate: high-risk or sensitive systems need human override and stop path.
+
+Control 8: Cost guardrails
+Owner: Mark Rivera, Finance Controller.
+Artifact: spend cap dashboard and monthly AI bill review.
+Gate: daily API cap and incident remediation cap.
+
+Control 9: Risk classification
+Owner: Hannah Lee, Compliance Manager.
+Artifact: AI risk register.
+Gate: each AI system reviewed every 90 days.
+
+Control 10: Incident and drift response
+Owner: Jacob Miller, IT Operations Lead.
+Artifact: incident runbook, drift report, on-call schedule.
+Gate: restore and incident drill twice per year.
+
+Human oversight note
+EU AI Act Article 14 says human overseers should be able to understand, monitor, interpret, override, intervene, or stop a high-risk AI system. In CRI, that means every sensitive AI system has a named human owner and a stop path.
+
+Timeline note
+As of 2026-08-14, Regulation (EU) 2026/1744 sets application of Chapter III high-risk obligations for Article 6(2) / Annex III systems to 2 Dec 2027. CRI should verify this date again before formal certification.

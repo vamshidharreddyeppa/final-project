@@ -1,0 +1,44 @@
+Agent log
+Final Project - Normal Tier
+Vamshidhar Reddy Eppa
+
+I used AI mainly for editing, checking, and verification. I wrote the final decisions myself and then used AI to review whether the files matched the project requirements.
+
+Task 1: document list and structure
+What I asked AI to review: whether my file list matched the Normal tier submission requirements.
+What AI checked: six main documents, REPORT.docx, adapted configs, and agent-log.txt.
+Where it needed correction: it first treated the architecture diagram like a small extra item, but the rubric gives it high weight.
+Where I changed it: I kept architecture.docx as a main document and made sure it covered both the traditional IT side and AI side.
+
+Task 2: AI strategy editing
+What I asked AI to review: the AI use cases and model choice wording.
+What AI helped edit: tool thread, workload thread, model tiers, and build/buy/self-host language.
+Where it needed correction: it made managed API sound acceptable for too much sensitive work.
+Where I changed it: I kept the final position as hybrid. Normal office work can use managed API, but beneficiary case-note RAG stays in CRI controlled infrastructure.
+
+Task 3: automation plan review
+What I asked AI to review: whether the autonomy ladder had observe, recommend, approve, and act.
+What AI helped check: gates, audit points, and examples for each level.
+Where it needed correction: some actions were too high on autonomy.
+Where I changed it: I kept only read-only or small reversible actions in act. Money, outage, security, and data actions need approval.
+
+Task 4: security plan verification
+What I asked AI to review: whether the security plan included traditional controls and AI security controls.
+What AI helped check: OWASP LLM to MITRE ATLAS mapping and trust-boundary wording.
+Where it needed correction: prompt filtering alone was not enough.
+Where I changed it: I added Rule of Two, narrow tools, no free export path, and the deepfake wire-transfer control.
+
+Task 5: cost analysis checking
+What I asked AI to review: VRAM math, storage sizing, and self-host vs API crossover.
+What AI helped verify: the arithmetic and whether the cost script output matched the written recommendation.
+Where it needed correction: self-hosting sounded cheaper before checking the actual volume.
+Where I changed it: I ran estate_cost.py and used the crossover numbers. The final recommendation is hybrid, not self-host everything.
+
+Task 6: governance framework editing
+What I asked AI to review: whether all ten governance rows had owner, artifact, and gate.
+What AI helped edit: clarity of the governance rows and framework references.
+Where it needed correction: some owners were too generic.
+Where I changed it: I assigned named fictional owners and tied the framework to NIST AI RMF, EU AI Act, and ISO/IEC 42001.
+
+Final note
+AI was useful for editing and checking, but the main judgment is mine. Sensitive beneficiary data stays controlled, risky automation stays gated, and named humans own the final risk decisions.

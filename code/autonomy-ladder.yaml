@@ -1,0 +1,79 @@
+version: 1
+organization: Cornerstone Relief International
+student: Vamshidhar Reddy Eppa
+owner: Jacob Miller, IT Operations Lead
+review_cadence_days: 90
+
+rules:
+  audit_log: required
+  verify_original_metric: required
+  spend_cap_usd_per_incident: 50
+  human_override: required
+  model_id_pinned: true
+
+tiers:
+  observe:
+    meaning: read-only telemetry and inventory
+  recommend:
+    meaning: agent suggests, human executes manually
+  approve:
+    meaning: agent stages action, named human approves before run
+  act:
+    meaning: agent acts only when reversible and low blast radius
+
+actions:
+  - name: read_metrics_and_logs
+    tier: observe
+    owner: NOC analyst on duty
+    gate: read-only service account
+    audit: query logged
+    rationale: changes nothing
+
+  - name: summarize_incident_and_suggest_fix
+    tier: recommend
+    owner: SRE on duty
+    gate: human applies fix outside the agent
+    audit: prompt hash, model id, recommendation stored
+    rationale: useful for speed but the agent can be wrong
+
+  - name: restart_api_deployment
+    tier: approve
+    owner: Jacob Miller
+    gate: on-call approval in incident ticket
+    audit: command, approver, rollback plan
+    rationale: reversible but affects live users
+
+  - name: rotate_service_credential
+    tier: approve
+    owner: Rachel Stein
+    gate: out-of-band security approval
+    audit: key id, approver, time, reason
+    rationale: security sensitive and can lock out services
+
+  - name: resize_gpu_node_pool
+    tier: approve
+    owner: Mark Rivera
+    gate: finance and platform approval
+    audit: expected cost and expiry time
+    rationale: spends money and changes capacity
+
+  - name: restart_one_failed_stateless_pod
+    tier: act
+    owner: Jacob Miller
+    gate: max one pod, auto rollback, service health check
+    audit: action logged after run
+    rationale: small blast radius and reversible
+
+  - name: retry_failed_embedding_job_once
+    tier: act
+    owner: Data platform on duty
+    gate: one retry only, no new data export
+    audit: job id and result stored
+    rationale: low risk and bounded
+
+  - name: export_case_notes
+    tier: recommend
+    owner: Hannah Lee
+    gate: manual privacy review and two approvals
+    audit: export request and approval record
+    rationale: sensitive beneficiary data must never auto-export

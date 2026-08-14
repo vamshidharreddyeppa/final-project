@@ -1,0 +1,59 @@
+AI Strategy for CRI
+Vamshidhar Reddy Eppa
+Normal Tier
+
+Main idea
+CRI should use AI, but not in one single open way. The organization handles donor data and beneficiary case notes, so the AI plan should separate normal office work from sensitive relief work.
+
+1. Tool thread - how staff use AI
+
+General office assistant:
+Staff can use approved AI tools for drafting emails, summarizing public reports, making meeting notes, and translating non-sensitive field updates. This can use managed API models because the data is low risk.
+
+Help desk assistant:
+IT can use AI to search runbooks, summarize alerts, and suggest first steps. The agent can observe and recommend, but risky changes need approval.
+
+Field translation and summarization:
+Field offices can use AI for translation and short summaries, but confidential case notes must go only through the CRI approved system. Public chatbots are not allowed for beneficiary data.
+
+Board and finance support:
+AI can prepare drafts and compare invoices, but wire transfers and bank changes always need out-of-band verification and two human approvals.
+
+2. Workload thread - what AI workloads CRI runs
+
+Case-note RAG:
+This is the most sensitive workload. It searches beneficiary case notes and relief documents. I would run this in CRI controlled infrastructure because it contains names, locations, medical details, and vulnerable-person data.
+
+Donor support RAG:
+This answers donor-facing questions from public documents and approved donor FAQs. It can run on a smaller model and should not have access to the donor database directly.
+
+IT operations assistant:
+This reads logs, metrics, and runbooks. It can suggest fixes, but it must follow the autonomy ladder.
+
+Policy and grant drafting:
+This can use a managed API model when no confidential personal data is included.
+
+3. Model tiers
+
+Small model:
+Use a small/fast model for routing, tagging, translation drafts, ticket summaries, and simple help desk tasks.
+
+Medium model:
+Use a stronger model for case-note RAG answers, policy drafts, and incident summaries. It should still be grounded by retrieval and citations.
+
+Large model:
+Use only for board-level analysis, complex policy drafting, or hard investigations. It should not be the default because cost and latency will grow.
+
+4. Build, buy, or self-host
+
+Buy/API:
+Use managed API models for low-risk office work. It is cheaper at CRI's starting volume and easier for a nine-person IT team.
+
+Self-host:
+Self-host the confidential case-note RAG and sensitive inference lane. This is not mainly because it is cheaper. It is because beneficiary data should not be pasted into public tools.
+
+Build:
+CRI should build the governance layer, retrieval rules, access controls, and audit trail. Those decisions are CRI's responsibility.
+
+Final stance
+Use a hybrid model. Managed API for normal low-risk work. Self-hosted controlled lane for beneficiary data and internal AI operations. The line is simple: if the data can harm a beneficiary if leaked, it stays in CRI's controlled lane.

@@ -1,0 +1,55 @@
+CRI AI Governance Checklist
+Student: Vamshidhar Reddy Eppa
+Checked: 2026-08-14
+
+Framework anchors: NIST AI RMF, EU AI Act, ISO/IEC 42001
+
+1. Model registry
+Owner: Maria Chen, Head of Platform
+Artifact: model registry with ID, digest, owner, status
+Gate: every promotion
+
+2. Model and data documentation
+Owner: David Okoro, Data Steward
+Artifact: model card and dataset sheet
+Gate: before staging
+
+3. AIBOM
+Owner: Rachel Stein, Security Architect
+Artifact: AI bill of materials for model, data, code, prompt, container
+Gate: every release
+
+4. Logging and retention
+Owner: Hannah Lee, Compliance Manager
+Artifact: WORM audit log
+Gate: continuous logging and quarterly check
+
+5. Autonomy ladder
+Owner: Jacob Miller, IT Operations Lead
+Artifact: autonomy-ladder.yaml
+Gate: every new action class
+
+6. LLM security program
+Owner: Rachel Stein, Security Architect
+Artifact: OWASP LLM and MITRE ATLAS map
+Gate: quarterly red team
+
+7. Human oversight
+Owner: Anita Rao, CIO
+Artifact: accountable owner and stop path for each sensitive AI system
+Gate: before production
+
+8. Cost guardrails
+Owner: Mark Rivera, Finance Controller
+Artifact: spend cap dashboard
+Gate: daily and monthly review
+
+9. Risk classification
+Owner: Hannah Lee, Compliance Manager
+Artifact: AI risk register
+Gate: each system and 90-day review
+
+10. Incident and drift response
+Owner: Jacob Miller, IT Operations Lead
+Artifact: runbook, drift report, on-call schedule
+Gate: twice-yearly drill

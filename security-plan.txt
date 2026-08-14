@@ -1,0 +1,75 @@
+Security Plan for CRI
+Vamshidhar Reddy Eppa
+Normal Tier
+
+Security goal
+CRI must protect donors, staff, and vulnerable beneficiaries. The biggest lesson from the scenario is that AI makes old security problems faster and more believable.
+
+Traditional controls
+
+Identity:
+Use SSO with MFA for all staff. Privileged accounts use phishing-resistant MFA. Field offices use conditional access based on device health and location.
+
+Least privilege:
+Staff only get access to the systems and case regions they need. The case-note RAG uses row-level access rules, so one field office cannot search another region by default.
+
+Segmentation:
+Separate office SaaS, donor systems, case-note systems, AI inference, training, and monitoring. The RAG retrieval service cannot directly send email or export data.
+
+Patch and endpoint control:
+Managed devices, disk encryption, EDR, monthly patch windows, and emergency patch process for critical vulnerabilities.
+
+Backup and recovery:
+Donor database and case-note data use 3-2-1 backup with immutable offsite copy. Restore tests happen twice per year.
+
+Deepfake wire-control:
+Any bank change or wire transfer above $10,000 needs out-of-band verification to a known number plus two approvals. Video or voice call alone is never enough.
+
+AI security controls
+
+Prompt injection boundary:
+Retrieved documents, user text, emails, PDFs, and logs are all treated as untrusted data. They are placed inside a data block and are not allowed to become instructions.
+
+Rule of Two:
+No single agent session gets all three: untrusted content, sensitive data access, and free outbound tool access. For case-note RAG, outbound email/export is removed from the model tool set.
+
+Tool design:
+Tools are narrow. Search tool searches. Ticket tool creates ticket. Export tool needs human approval and cannot send to arbitrary addresses.
+
+Model and data protection:
+Model weights, prompts, datasets, and evaluations are signed and stored with version history. Production models are pinned by ID and digest.
+
+OWASP LLM to MITRE ATLAS map
+
+OWASP LLM01 Prompt Injection:
+MITRE ATLAS: LLM Prompt Injection, Prompt Infiltration via Public-Facing Application, RAG Poisoning.
+CRI risk: poisoned case note tells the assistant to reveal beneficiary records.
+Control: trust boundary, retrieval isolation, output policy, no free export tool.
+
+OWASP LLM02 Sensitive Information Disclosure:
+MITRE ATLAS: Exfiltration, AI Agent Tool Invocation.
+CRI risk: case notes or donor data appear in an answer or exported file.
+Control: DLP scan, row-level access, approval for exports, audit logging.
+
+OWASP LLM03 Supply Chain:
+MITRE ATLAS: AI Supply Chain Compromise, Publish Poisoned Models, Publish Poisoned Datasets.
+CRI risk: unsafe model or embedding package enters production.
+Control: signed OCI artifacts, registry scanning, model approval gate.
+
+OWASP LLM04 Data and Model Poisoning:
+MITRE ATLAS: Poison Training Data, RAG Poisoning, Retrieval Content Crafting.
+CRI risk: attacker plants wrong relief policy in the knowledge base.
+Control: document approval workflow and source labels.
+
+OWASP LLM06 Excessive Agency:
+MITRE ATLAS: AI Agent Tool Invocation, Modify AI Agent Configuration.
+CRI risk: agent changes firewall or exports data without approval.
+Control: autonomy ladder and approval gate.
+
+OWASP LLM07 System Prompt Leakage:
+MITRE ATLAS: Discovery and Collection techniques against AI systems.
+CRI risk: system rules leak and help bypass controls.
+Control: do not store secrets in prompts, monitor prompt disclosure attempts.
+
+Incident response
+AI incidents go into the normal incident process, but with extra fields: model ID, prompt hash, retrieval documents, tool calls, approver, and output. Security owns the incident. The human owner answers for the decision.

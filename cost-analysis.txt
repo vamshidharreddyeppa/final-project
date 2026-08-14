@@ -1,0 +1,91 @@
+Cost Analysis for CRI
+Vamshidhar Reddy Eppa
+Normal Tier
+
+Starting workload assumption
+CRI has 600 staff and field offices on four continents. I assume the first year AI workload is:
+1.2 billion input tokens per month
+300 million output tokens per month
+Total: 1.5 billion tokens per month
+Ratio: about 80 percent input and 20 percent output
+
+VRAM sizing
+
+Medium confidential model:
+Assumption: 13B parameter model, INT4.
+INT4 is 0.5 bytes per parameter.
+13,000,000,000 x 0.5 = 6,500,000,000 bytes.
+6,500,000,000 / 1,073,741,824 = 6.05 GiB weights-only.
+Add 30 percent runtime overhead: 6.05 x 1.30 = 7.87 GiB.
+Add KV cache and serving headroom: plan around 16 GiB per replica.
+A 48 GB GPU can run this safely with room for context and batching.
+
+Large model option:
+Assumption: 70B parameter model, INT4.
+70,000,000,000 x 0.5 = 35,000,000,000 bytes.
+35,000,000,000 / 1,073,741,824 = 32.60 GiB weights-only.
+Add 30 percent runtime overhead: 32.60 x 1.30 = 42.38 GiB.
+With KV cache, a 48 GB GPU is tight. It may fit, but context length and batch size can break it. So I would not make 70B the default.
+
+Recommendation: use the 13B class model for the confidential case-note RAG. Use larger API models only for special non-sensitive tasks.
+
+Storage sizing
+
+RAG corpus:
+Assumption: 250,000 cleaned relief/case/policy documents, average 500 KB.
+250,000 x 500 KB = 125,000,000 KB = about 119 GiB.
+
+Vector database:
+Assumption: 8,000,000 chunks, 1536 dimensions, halfvec.
+halfvec = 2 bytes per value.
+8,000,000 x 1536 x 2 = 24,576,000,000 bytes.
+24,576,000,000 / 1,073,741,824 = 22.89 GiB raw vectors.
+Add 10 percent HNSW overhead = 2.29 GiB.
+Total vector store = about 25.18 GiB.
+
+Fine-tuning and eval data:
+Approved Q&A and eval sets: 5 GiB.
+Prompt library and configs: 1 GiB.
+Logs and audit trail first year: 80 GiB.
+Scratch/rebuild space: 100 GiB.
+
+Total storage plan:
+RAG corpus 119 GiB
+Vector store 25.18 GiB
+Fine-tuning/eval 5 GiB
+Prompts/configs 1 GiB
+Logs/audit 80 GiB
+Scratch 100 GiB
+Model weights/cache 50 GiB
+Total about 380 GiB.
+I would provision 1 TB because rebuilds, backups, and growth need room.
+
+Cost script result
+I adapted and ran code/estate_cost.py for 1.5B tokens/month.
+The output is saved in outputs/estate-cost-output.txt.
+
+API monthly estimates:
+Gemini flash class: about $1,500/month
+Claude Haiku class: about $2,700/month
+Claude Sonnet class: about $8,100/month
+GPT high class: about $15,000/month
+
+Self-host example:
+8xH100 reserved node: $22,000/month.
+At 1.5B tokens/month, the self-host node has 1.0x planned load and is still more expensive than most API options.
+
+Crossover
+With the 80/20 input/output ratio:
+Sonnet-class API crosses self-host around 4.1B tokens/month.
+GPT high-class API crosses around 2.2B tokens/month.
+Haiku-class API crosses around 12.2B tokens/month.
+Gemini flash-class API crosses around 22B tokens/month.
+
+Recommendation
+On pure cost, CRI should not self-host every workload at the beginning. API is cheaper for normal office usage. But confidential beneficiary case-note RAG should still run in CRI's controlled lane because the data risk is higher than the token savings.
+
+Spend caps
+API spend cap: $250/day for general AI tools.
+Sensitive RAG GPU cap: two production GPUs and one standby unless IT director approves.
+Automatic remediation cap: $50 per incident.
+Monthly board review if AI spend crosses $10,000.

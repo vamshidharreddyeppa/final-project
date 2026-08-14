@@ -1,0 +1,62 @@
+Automation Plan for CRI
+Vamshidhar Reddy Eppa
+Normal Tier
+
+Purpose
+CRI has only nine people in IT, so automation is needed. But the automation should not become uncontrolled. I used four levels: observe, recommend, approve, and act.
+
+Observe
+Action: collect disk, CPU, network, identity, and model-serving metrics.
+Example: read OpenTelemetry metrics and KServe latency.
+Gate: read-only service account.
+Audit: every query is logged.
+Reason: this changes nothing, so it is safe.
+
+Recommend
+Action: summarize an incident and suggest next steps.
+Example: "case-note RAG latency is high because embedding workers are backed up."
+Gate: human engineer must apply the fix manually.
+Audit: recommendation stored with model ID and prompt context.
+Reason: the agent can be wrong, so it should not act from this tier.
+
+Approve
+Action: stage a change that has real blast radius.
+Examples: restart API deployment, rotate service credential, resize GPU node pool, change firewall rule.
+Gate: named on-call SRE approval in the ticket.
+Audit: command, approver, time, and rollback plan are written to WORM log.
+Reason: these actions can affect service, money, or security.
+
+Act
+Action: low-risk automatic repair.
+Examples: restart one failed stateless pod, clear local package cache, retry a failed embedding job one time, switch traffic away from a failed model replica.
+Gate: policy limit, blast radius limit, and automatic rollback.
+Audit: action is logged after it runs.
+Reason: these are reversible and small.
+
+Reversibility and blast radius rule
+Before any action is put into approve or act, CRI asks:
+Can we undo it quickly?
+How many people or systems are affected if the diagnosis is wrong?
+Does it spend money?
+Does it cross a trust boundary?
+Does it touch donor or beneficiary data?
+
+If the answer is risky, it cannot be act.
+
+AIOps flow
+1. Observe metrics and logs.
+2. Group alerts into incidents.
+3. Ask the AI assistant for likely cause and next step.
+4. Check the action against autonomy-ladder.yaml.
+5. If approve is required, wait for the named human.
+6. Run only the approved command.
+7. Verify using the original metric, not just exit code.
+8. Write the result to audit.log.
+
+Spend caps
+Automatic remediation cap: $50 per incident.
+Daily AI API cap: $250.
+GPU autoscale cap: two extra nodes unless the IT director approves.
+
+Human judgment location
+The agent can help find patterns. It cannot decide risk acceptance. The named human owner decides whether the risk is acceptable.

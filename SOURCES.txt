@@ -1,0 +1,30 @@
+Sources checked for the capstone
+Checked date: 2026-08-14
+
+NIST AI Risk Management Framework 1.0
+https://www.nist.gov/itl/ai-risk-management-framework
+Used for Govern, Map, Measure, Manage language in governance.
+
+NIST AI RMF Core, AIRC
+https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
+Used for governance control mapping.
+
+EU AI Act Article 14, AI Act Service Desk
+https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14
+Used for human oversight and override requirements.
+
+EUR-Lex Regulation (EU) 2026/1744
+https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A32026R1744
+Used for the 2 Dec 2027 high-risk Annex III application date note.
+
+ISO/IEC 42001:2023, ISO
+https://www.iso.org/standard/42001
+Used for AI management system controls.
+
+OWASP Top 10 for LLM Applications 2025
+https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/
+Used for LLM security risks.
+
+MITRE ATLAS
+https://atlas.mitre.org/
+Used for AI threat technique mapping.
